@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.8": {
+        "en": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "de": "Ein neues Widget startet mit 880 mal 620 Pixeln, damit Uhr, Datum und Werte sichtbar sind. Die Größe bleibt änderbar.",
+        "ru": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "pt": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "nl": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "fr": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "it": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "es": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "pl": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "uk": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
+        "zh-cn": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable."
+      },
       "0.1.7": {
         "en": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
         "de": "Die Instanz hat ein Menü zur Auswahl von Temperatur, Luftdruck, Mond, Wetter und Vorhersage.",
