@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.10",
+    "version": "0.1.11",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.11": {
+        "en": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "de": "Die Vorhersage hat einen Regler für den Abstand zwischen Wetter-Icons und Temperaturen. Max und Min haben eigene Farben.",
+        "ru": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "pt": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "nl": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "fr": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "it": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "es": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "pl": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "uk": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors.",
+        "zh-cn": "The forecast has a slider for the gap between the weather icons and the temperatures. Max and min use their own colors."
+      },
       "0.1.10": {
         "en": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
         "de": "Tag und Nacht folgen dem gesetzten Schalter und der Sonnenuntergangszeit. Die Werte von chronoweather.0 erscheinen im VIS-Editor.",
