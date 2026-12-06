@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -16,8 +16,8 @@
       "zh-cn": "ChronoWeather"
     },
     "desc": {
-      "en": "Clock and weather widget for VIS and VIS-2: time, temperature and air pressure with trend arrows, moon and forecast.",
-      "de": "Uhr- und Wetter-Widget für VIS und VIS-2: Uhrzeit, Temperatur und Luftdruck mit Tendenzpfeilen, Mond und Vorhersage.",
+      "en": "Clock and weather widget for VIS and VIS-2. Time, font, size and position are adjustable, and the background can be switched off. Temperature and air pressure have a trend display. Data sources are free to choose.",
+      "de": "Uhr- und Wetter-Widget für VIS und VIS-2. Uhrzeit, Schrift, Größe und Position sind einstellbar, der Hintergrund ist abschaltbar. Temperatur und Luftdruck haben eine Tendenzanzeige. Die Datenquellen sind frei wählbar.",
       "ru": "Виджет часов и погоды для VIS и VIS-2: время, температура и давление с стрелками тенденции, луна и прогноз.",
       "pt": "Widget de relógio e tempo para VIS e VIS-2: hora, temperatura e pressão com setas de tendência, lua e previsão.",
       "nl": "Klok- en weerwidget voor VIS en VIS-2: tijd, temperatuur en luchtdruk met trendpijlen, maan en voorspelling.",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.2": {
+        "en": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "de": "Die Beschreibung nennt die Tendenzanzeige, die frei wählbaren Datenquellen und die Einstellungen, die das Widget hat.",
+        "ru": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "pt": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "nl": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "fr": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "it": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "es": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "pl": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "uk": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
+        "zh-cn": "The description lists the trend display, selectable data sources and the settings the widget actually offers."
+      },
       "0.1.1": {
         "en": "The description uses the npm install command as the standard.",
         "de": "Die Beschreibung nennt die npm-Installation als Standard.",

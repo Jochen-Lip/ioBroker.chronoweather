@@ -4,31 +4,53 @@
 
 ## Deutsch
 
-ChronoWeather ist ein Uhr- und Wetter-Widget für ioBroker VIS und VIS-2.
+ChronoWeather ist ein Uhr- und Wetter-Widget für ioBroker VIS und VIS-2. Datenquellen sind absichtlich frei wählbar, damit Temperatur, Luftdruck, Mond, Wetterbild und Vorhersage aus beliebigen Zuständen kommen können.
 
 Die Ansicht zeigt:
 
-- die Uhrzeit in großen Ziffern
-- Wochentag und Datum
-- Temperatur und Luftdruck mit farbigem Balken
-- Tendenzpfeile für Temperatur und Luftdruck
-- die Vorhersage für fünf Tage mit Symbol, Höchst- und Tiefstwert
+- die Uhrzeit in großen Ziffern, mit Wochentag und Datum
+- Temperatur und Luftdruck, jeweils mit eigener Tendenzanzeige
+- auf Wunsch Mond, Wetterbild und eine Vorhersage für fünf Tage
 
-Der Vergleichswert der Pfeile wird erst nach der eingestellten Abfragezeit plus 50 % überschrieben. Bei 10 Minuten Einstellung wird der Vergleichswert alle 15 Minuten aktualisiert.
+Die Tendenzpfeile vergleichen den aktuellen Wert mit einem gespeicherten Vergleichswert. Steigt der Wert, zeigt der Pfeil nach oben, fällt er, nach unten, sonst bleibt er gleich. Der Vergleichswert wird erst nach der eingestellten Abfragezeit plus 50 % ersetzt. Bei 10 Minuten wird er alle 15 Minuten aktualisiert. Temperatur und Luftdruck haben dafür getrennte Zeiten von 1 bis 180 Minuten. Jede Richtung kann ein eigenes Bild bekommen. Die Pfeile lassen sich einzeln ausblenden.
+
+Nach Geschmack einstellbar, jeweils nur dort, wo das Widget die Option hat:
+
+- Uhrzeit: Schriftart, normal oder fett, Größe, Position von Stunden und Minuten, Breite und Höhe
+- Doppelpunkt: ein oder aus, Größe und Position
+- Sekunden: ein oder aus, Schriftart, Stil, Größe, Position, eigener Hintergrund ein oder aus
+- Wochentag und Datum: Schriftart, Stil, Größe und Position
+- Hintergrundfarbe, farbiger Hintergrund ein oder aus, Uhr-Hintergrund ein oder aus
+- Zahlenfarbe hell oder dunkel
+- Temperatur und Luftdruck: ein oder aus, eigene Datenquelle, Schriftart, Stil, Größe, Balkengröße und Position
+- Mond: ein oder aus, eigene Datenquelle, Größe und Position
+- Wetterbild: ein oder aus, getrennte Quellen für Tag und Nacht, Umschaltung nach Sonnenauf- und Untergang oder nach festen Uhrzeiten, Größe und Position
+- Vorhersage: ein oder aus, für jeden der fünf Tage eigenes Symbol sowie Höchst- und Tiefstwert, Schriftart, Stil, Größe, Position, waagrecht oder senkrecht
 
 ## English
 
-ChronoWeather is a clock and weather widget for ioBroker VIS and VIS-2.
+ChronoWeather is a clock and weather widget for ioBroker VIS and VIS-2. Data sources are deliberately free to choose, so temperature, air pressure, moon, weather icon and forecast can come from any states.
 
 The view shows:
 
-- the time in large digits
-- weekday and date
-- temperature and air pressure on a coloured bar
-- trend arrows for temperature and air pressure
-- a five-day forecast with icon, high and low
+- the time in large digits, with weekday and date
+- temperature and air pressure, each with its own trend display
+- optionally the moon, a weather icon and a five-day forecast
 
-The comparison value behind the arrows is replaced only after the chosen query interval plus 50 %. A 10-minute setting updates that value every 15 minutes.
+The trend arrows compare the current value with a stored comparison value. A rising value points up, a falling value points down, otherwise the arrow stays level. The comparison value is replaced only after the chosen query interval plus 50 %. A 10-minute setting updates it every 15 minutes. Temperature and air pressure have separate intervals from 1 to 180 minutes. Each direction can use its own picture. Each arrow can be hidden.
+
+Adjustable to taste, only where the widget actually offers the option:
+
+- time: font, normal or bold, size, position of hours and minutes, width and height
+- colon: on or off, size and position
+- seconds: on or off, font, style, size, position, its own background on or off
+- weekday and date: font, style, size and position
+- background colour, coloured background on or off, clock background on or off
+- digit colour light or dark
+- temperature and air pressure: on or off, their own data source, font, style, size, bar size and position
+- moon: on or off, its own data source, size and position
+- weather icon: on or off, separate day and night sources, switch by sunrise and sunset or by fixed times, size and position
+- forecast: on or off, its own icon plus high and low for each of five days, font, style, size, position, horizontal or vertical
 
 ## Installation / Install
 
@@ -53,16 +75,6 @@ Create an instance afterwards. On start, the adapter registers the widget in VIS
 Im VIS-2-Editor liegt das Widget in der Gruppe **chronoweather** unter dem Namen **ChronoWeather** (`tplChronoWeather`).
 
 In the VIS-2 editor the widget is in the **chronoweather** group, named **ChronoWeather** (`tplChronoWeather`).
-
-Die Abfragezeit für die Tendenzpfeile steht in den Widget-Einstellungen:
-
-- Abfragezeit Temperatur-Tendenz (Minuten)
-- Abfragezeit Luftdruck-Tendenz (Minuten)
-
-The query interval for the trend arrows is in the widget settings:
-
-- temperature trend query time (minutes)
-- air-pressure trend query time (minutes)
 
 ## Lizenz / License
 
