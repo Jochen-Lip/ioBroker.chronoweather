@@ -1641,8 +1641,83 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
         }
     }
 
-    geruest();
-    tick();
+    function feldLeer(name) {
+        var wert = data[name];
+        return wert == null || String(wert).trim() === '' || String(wert) === 'null';
+    }
+
+    function menuUebernehmen(native) {
+        if (!native) return false;
+        var geaendert = false;
+        function schalter(feld, key) {
+            if (typeof native[key] !== 'boolean' || data[feld] === native[key]) return;
+            data[feld] = native[key];
+            geaendert = true;
+        }
+        function quelle(feld, key) {
+            var gewaehlt = native[key] == null ? '' : String(native[key]).trim();
+            if (!gewaehlt || !feldLeer(feld)) return;
+            data[feld] = gewaehlt;
+            geaendert = true;
+        }
+        schalter('temperatur', 'tempAktiv');
+        quelle('temp-oid', 'tempOid');
+        schalter('luftdruck', 'druckAktiv');
+        quelle('druck-oid', 'druckOid');
+        schalter('mond', 'mondAktiv');
+        quelle('mond-oid', 'mondOid');
+        schalter('wetter', 'wetterAktiv');
+        quelle('wetter-tag-oid', 'wetterTagOid');
+        quelle('wetter-nacht-oid', 'wetterNachtOid');
+        schalter('tag-nacht', 'tagNacht');
+        schalter('vorhersage', 'vorhersageAktiv');
+        for (var tagNr = 1; tagNr <= 5; tagNr++) {
+            quelle('tag' + tagNr + '-icon-oid', 'tag' + tagNr + 'IconOid');
+            quelle('tag' + tagNr + '-temp-oid', 'tag' + tagNr + 'TempOid');
+            quelle('tag' + tagNr + '-min-oid', 'tag' + tagNr + 'MinOid');
+        }
+        return geaendert;
+    }
+
+    var gebundene = [];
+    function beiAenderung() { tick(); }
+    function abonniere() {
+        if (vis.states && vis.states.unbind) {
+            gebundene.forEach(function (id) {
+                vis.states.unbind(id + '.val', beiAenderung);
+                vis.states.unbind(id + '.ts', beiAenderung);
+                vis.states.unbind(id + '.lc', beiAenderung);
+            });
+        }
+        var namen = ['temp-oid', 'druck-oid', 'wetter-tag-oid', 'wetter-nacht-oid', 'nacht-oid', 'aufgang-oid', 'untergang-oid', 'mond-oid', 'vorhersage-oid', 'pfeil-temp-gleich-bild', 'pfeil-temp-hoch-bild', 'pfeil-temp-runter-bild', 'pfeil-links-bild', 'pfeil-druck-gleich-bild', 'pfeil-druck-hoch-bild', 'pfeil-druck-runter-bild', 'pfeil-rechts-bild'];
+        for (var tagAbo = 1; tagAbo <= 5; tagAbo++) {
+            namen.push('tag' + tagAbo + '-icon-oid', 'tag' + tagAbo + '-temp-oid', 'tag' + tagAbo + '-min-oid');
+        }
+        gebundene = namen.map(function (name) {
+            var wert = data[name];
+            return wert && istObjektId(String(wert).trim()) ? String(wert).trim() : '';
+        }).filter(function (id) { return !!id; });
+        if (gebundene.indexOf(TREND_OID) < 0) gebundene.push(TREND_OID);
+        if (vis.states && vis.states.bind) {
+            gebundene.forEach(function (id) {
+                vis.states.bind(id + '.val', beiAenderung);
+                vis.states.bind(id + '.ts', beiAenderung);
+                vis.states.bind(id + '.lc', beiAenderung);
+            });
+        }
+        if (vis.subscribe) vis.subscribe(gebundene);
+        if (vis.conn && typeof vis.conn.subscribe === 'function') {
+            try { vis.conn.subscribe(gebundene); } catch (eSub) {}
+        }
+    }
+
+    function neuZeichnen() {
+        geruest();
+        tick();
+        abonniere();
+    }
+
+    neuZeichnen();
     if (typeof requestAnimationFrame === 'function') {
         requestAnimationFrame(function () {
             masse();
@@ -1650,31 +1725,27 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
         });
     }
     var timer = setInterval(tick, 200);
-    var idNamen = ['temp-oid', 'druck-oid', 'wetter-tag-oid', 'wetter-nacht-oid', 'nacht-oid', 'aufgang-oid', 'untergang-oid', 'mond-oid', 'vorhersage-oid', 'pfeil-temp-gleich-bild', 'pfeil-temp-hoch-bild', 'pfeil-temp-runter-bild', 'pfeil-links-bild', 'pfeil-druck-gleich-bild', 'pfeil-druck-hoch-bild', 'pfeil-druck-runter-bild', 'pfeil-rechts-bild'];
-    for (var tagAbo = 1; tagAbo <= 5; tagAbo++) {
-        idNamen.push('tag' + tagAbo + '-icon-oid', 'tag' + tagAbo + '-temp-oid', 'tag' + tagAbo + '-min-oid');
+    var menuSchon = false;
+    function menuAnwenden(native) {
+        if (menuSchon) return;
+        menuSchon = true;
+        if (!menuUebernehmen(native)) return;
+        neuZeichnen();
     }
-    var ids = idNamen.map(function (name) {
-        var wert = data[name];
-        return wert && istObjektId(String(wert).trim()) ? String(wert).trim() : '';
-    }).filter(function (id) { return !!id; });
-    if (ids.indexOf(TREND_OID) < 0) ids.push(TREND_OID);
-    function beiAenderung() { tick(); }
-    if (vis.states && vis.states.bind) {
-        ids.forEach(function (id) {
-            vis.states.bind(id + '.val', beiAenderung);
-            vis.states.bind(id + '.ts', beiAenderung);
-            vis.states.bind(id + '.lc', beiAenderung);
-        });
-    }
-    if (vis.subscribe) ids.forEach(function (id) { vis.subscribe(id); });
-    if (vis.conn && typeof vis.conn.subscribe === 'function') {
-        try { vis.conn.subscribe(ids); } catch (eSub) {}
-    }
+    try {
+        if (vis.conn && typeof vis.conn.getObject === 'function') {
+            var antwort = vis.conn.getObject('system.adapter.chronoweather.0', function (err, obj) {
+                menuAnwenden(obj && obj.native);
+            });
+            if (antwort && typeof antwort.then === 'function') {
+                antwort.then(function (obj) { menuAnwenden(obj && obj.native); }).catch(function () { menuAnwenden(null); });
+            }
+        }
+    } catch (eMenu) {}
     root._uwStop = function () {
         clearInterval(timer);
         if (vis.states && vis.states.unbind) {
-            ids.forEach(function (id) {
+            gebundene.forEach(function (id) {
                 vis.states.unbind(id + '.val', beiAenderung);
                 vis.states.unbind(id + '.ts', beiAenderung);
                 vis.states.unbind(id + '.lc', beiAenderung);

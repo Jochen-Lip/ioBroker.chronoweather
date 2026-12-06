@@ -1,10 +1,326 @@
 {
+  "type": "tabs",
   "i18n": true,
+  "iconPosition": "top",
   "items": {
-    "infoText": {
-      "type": "staticText",
-      "text": "info",
-      "newLine": true
+    "tabInfo": {
+      "type": "panel",
+      "icon": "info",
+      "label": {
+        "de": "Info",
+        "en": "Info"
+      },
+      "items": {
+        "infoText": {
+          "type": "staticText",
+          "newLine": true,
+          "sm": 12,
+          "text": {
+            "de": "Hier wählst du, welche Teile ChronoWeather zeigt und aus welchem Datenpunkt sie kommen. Eine Quelle, die im Widget selbst eingetragen ist, hat Vorrang. Ist ein Schalter hier aus, bleibt der Teil aus. Nach dem Speichern die VIS-Ansicht neu laden.",
+            "en": "Choose which parts ChronoWeather shows and which state they use. A source entered on the widget itself wins. If a switch here is off, that part stays off. Reload the VIS view after saving."
+          }
+        }
+      }
+    },
+    "tabTemp": {
+      "type": "panel",
+      "icon": "thermostat",
+      "label": {
+        "de": "Temperatur",
+        "en": "Temperature"
+      },
+      "items": {
+        "tempAktiv": {
+          "type": "checkbox",
+          "label": {
+            "de": "Temperatur anzeigen",
+            "en": "Show temperature"
+          },
+          "default": true,
+          "sm": 12
+        },
+        "tempOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Temperatur",
+            "en": "Temperature state"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.tempAktiv"
+        }
+      }
+    },
+    "tabDruck": {
+      "type": "panel",
+      "icon": "speed",
+      "label": {
+        "de": "Luftdruck",
+        "en": "Air pressure"
+      },
+      "items": {
+        "druckAktiv": {
+          "type": "checkbox",
+          "label": {
+            "de": "Luftdruck anzeigen",
+            "en": "Show air pressure"
+          },
+          "default": true,
+          "sm": 12
+        },
+        "druckOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Luftdruck",
+            "en": "Air pressure state"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.druckAktiv"
+        }
+      }
+    },
+    "tabMond": {
+      "type": "panel",
+      "icon": "dark_mode",
+      "label": {
+        "de": "Mond",
+        "en": "Moon"
+      },
+      "items": {
+        "mondAktiv": {
+          "type": "checkbox",
+          "label": {
+            "de": "Mond anzeigen",
+            "en": "Show moon"
+          },
+          "default": false,
+          "sm": 12
+        },
+        "mondOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Mondphase oder Mondbild",
+            "en": "Moon phase or moon image state"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.mondAktiv"
+        }
+      }
+    },
+    "tabWetter": {
+      "type": "panel",
+      "icon": "cloud",
+      "label": {
+        "de": "Wetter",
+        "en": "Weather"
+      },
+      "items": {
+        "wetterAktiv": {
+          "type": "checkbox",
+          "label": {
+            "de": "Wetterbild anzeigen",
+            "en": "Show weather icon"
+          },
+          "default": true,
+          "sm": 12
+        },
+        "wetterTagOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Wetterbild Tag",
+            "en": "Day weather icon state"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.wetterAktiv"
+        },
+        "wetterNachtOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Wetterbild Nacht",
+            "en": "Night weather icon state"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.wetterAktiv"
+        },
+        "tagNacht": {
+          "type": "checkbox",
+          "label": {
+            "de": "Zwischen Tag und Nacht umschalten",
+            "en": "Switch between day and night"
+          },
+          "default": false,
+          "sm": 12,
+          "hidden": "!data.wetterAktiv"
+        }
+      }
+    },
+    "tabVorhersage": {
+      "type": "panel",
+      "icon": "date_range",
+      "label": {
+        "de": "Vorhersage",
+        "en": "Forecast"
+      },
+      "items": {
+        "vorhersageAktiv": {
+          "type": "checkbox",
+          "label": {
+            "de": "Vorhersage anzeigen",
+            "en": "Show forecast"
+          },
+          "default": true,
+          "sm": 12
+        },
+        "_tag1": {
+          "type": "header",
+          "text": { "de": "Tag 1", "en": "Day 1" },
+          "size": 5,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag1IconOid": {
+          "type": "objectId",
+          "label": { "de": "Symbol Tag 1", "en": "Icon day 1" },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag1TempOid": {
+          "type": "objectId",
+          "label": { "de": "Höchstwert Tag 1", "en": "High day 1" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag1MinOid": {
+          "type": "objectId",
+          "label": { "de": "Tiefstwert Tag 1", "en": "Low day 1" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "_tag2": {
+          "type": "header",
+          "text": { "de": "Tag 2", "en": "Day 2" },
+          "size": 5,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag2IconOid": {
+          "type": "objectId",
+          "label": { "de": "Symbol Tag 2", "en": "Icon day 2" },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag2TempOid": {
+          "type": "objectId",
+          "label": { "de": "Höchstwert Tag 2", "en": "High day 2" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag2MinOid": {
+          "type": "objectId",
+          "label": { "de": "Tiefstwert Tag 2", "en": "Low day 2" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "_tag3": {
+          "type": "header",
+          "text": { "de": "Tag 3", "en": "Day 3" },
+          "size": 5,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag3IconOid": {
+          "type": "objectId",
+          "label": { "de": "Symbol Tag 3", "en": "Icon day 3" },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag3TempOid": {
+          "type": "objectId",
+          "label": { "de": "Höchstwert Tag 3", "en": "High day 3" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag3MinOid": {
+          "type": "objectId",
+          "label": { "de": "Tiefstwert Tag 3", "en": "Low day 3" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "_tag4": {
+          "type": "header",
+          "text": { "de": "Tag 4", "en": "Day 4" },
+          "size": 5,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag4IconOid": {
+          "type": "objectId",
+          "label": { "de": "Symbol Tag 4", "en": "Icon day 4" },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag4TempOid": {
+          "type": "objectId",
+          "label": { "de": "Höchstwert Tag 4", "en": "High day 4" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag4MinOid": {
+          "type": "objectId",
+          "label": { "de": "Tiefstwert Tag 4", "en": "Low day 4" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "_tag5": {
+          "type": "header",
+          "text": { "de": "Tag 5", "en": "Day 5" },
+          "size": 5,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag5IconOid": {
+          "type": "objectId",
+          "label": { "de": "Symbol Tag 5", "en": "Icon day 5" },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag5TempOid": {
+          "type": "objectId",
+          "label": { "de": "Höchstwert Tag 5", "en": "High day 5" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        },
+        "tag5MinOid": {
+          "type": "objectId",
+          "label": { "de": "Tiefstwert Tag 5", "en": "Low day 5" },
+          "default": "",
+          "sm": 12,
+          "md": 6,
+          "hidden": "!data.vorhersageAktiv"
+        }
+      }
     }
   }
 }

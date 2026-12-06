@@ -1,3 +1,3 @@
 {
-  "info": "ChronoWeather registriert das Widget beim Start in VIS und VIS-2 und legt die Ansicht ChronoWeather an. Der Knopf an der Instanz öffnet den VIS-2-Editor. Die Seite ist schwarz, die Datenquellen bleiben frei wählbar."
+  "info": "Im Menü wählst du Temperatur, Luftdruck, Mond, Wetter und Vorhersage. Eine Quelle im Widget hat Vorrang. Ist ein Schalter hier aus, bleibt der Teil aus."
 }

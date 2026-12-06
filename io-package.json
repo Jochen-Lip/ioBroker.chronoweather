@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.7": {
+        "en": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "de": "Die Instanz hat ein Menü zur Auswahl von Temperatur, Luftdruck, Mond, Wetter und Vorhersage.",
+        "ru": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "pt": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "nl": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "fr": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "it": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "es": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "pl": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "uk": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast.",
+        "zh-cn": "The instance settings have a menu to choose temperature, air pressure, moon, weather and forecast."
+      },
       "0.1.6": {
         "en": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
         "de": "Der Mond verdeckt nicht mehr Uhr, Datum, Werte und Vorhersage. Er bleibt aus, bis er eingeschaltet wird.",
@@ -162,6 +175,33 @@
       }
     ]
   },
-  "native": {},
+  "native": {
+    "tempAktiv": true,
+    "tempOid": "",
+    "druckAktiv": true,
+    "druckOid": "",
+    "mondAktiv": false,
+    "mondOid": "",
+    "wetterAktiv": true,
+    "wetterTagOid": "",
+    "wetterNachtOid": "",
+    "tagNacht": false,
+    "vorhersageAktiv": true,
+    "tag1IconOid": "",
+    "tag1TempOid": "",
+    "tag1MinOid": "",
+    "tag2IconOid": "",
+    "tag2TempOid": "",
+    "tag2MinOid": "",
+    "tag3IconOid": "",
+    "tag3TempOid": "",
+    "tag3MinOid": "",
+    "tag4IconOid": "",
+    "tag4TempOid": "",
+    "tag4MinOid": "",
+    "tag5IconOid": "",
+    "tag5TempOid": "",
+    "tag5MinOid": ""
+  },
   "instanceObjects": []
 }
