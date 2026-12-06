@@ -1,0 +1,112 @@
+{
+  "___settings": {
+    "scripts": "",
+    "folders": [],
+    "openedViews": [
+      "ChronoWeather"
+    ],
+    "reloadOnEdit": true
+  },
+  "ChronoWeather": {
+    "name": "ChronoWeather",
+    "settings": {
+      "style": {
+        "background": "transparent",
+        "background_class": ""
+      },
+      "theme": "dark-hive",
+      "sizex": "1280",
+      "sizey": "800",
+      "gridSize": "",
+      "snapType": null,
+      "useBackground": false,
+      "alwaysRender": false,
+      "useAsDefault": true
+    },
+    "widgets": {
+      "w00001": {
+        "tpl": "tplChronoWeather",
+        "widgetSet": "chronoweather",
+        "style": {
+          "left": 200,
+          "top": 40,
+          "width": "880px",
+          "height": "620px",
+          "z-index": 1,
+          "overflow": "visible",
+          "background": "transparent",
+          "background-color": "transparent",
+          "bindings": []
+        },
+        "data": {
+          "name": "ChronoWeather",
+          "hintergrund": "transparent",
+          "farbiger-hintergrund": false,
+          "zahlen-farbe": "Hell",
+          "uhr-hintergrund": false,
+          "uhr-schrift": "\"Courier New\", Courier, monospace",
+          "uhr-stil": "Fett",
+          "uhr-groesse": 101,
+          "uhr-x": 51,
+          "uhr-y": 36,
+          "uhr-breite": 66,
+          "uhr-hoehe": 43,
+          "stunden-x": 25,
+          "stunden-y": 41,
+          "stunden-breite": 80,
+          "minuten-x": 74,
+          "minuten-y": 41,
+          "minuten-breite": 80,
+          "punkte": true,
+          "punkte-groesse": 10,
+          "punkte-y": 46,
+          "sekunden": false,
+          "sekunden-hintergrund": false,
+          "wochentag": true,
+          "wochentag-schrift": "Georgia",
+          "wochentag-groesse": 4,
+          "wochentag-x": 33,
+          "wochentag-y": 55,
+          "datum": true,
+          "datum-schrift": "Georgia",
+          "datum-groesse": 4,
+          "datum-x": 66,
+          "datum-y": 55,
+          "pfeile": true,
+          "pfeil-links": true,
+          "pfeil-rechts": true,
+          "temp-tendenz-min": 10,
+          "druck-tendenz-min": 10,
+          "pfeil-groesse": 15,
+          "pfeil-links-x": 9,
+          "pfeil-links-y": 38,
+          "pfeil-rechts-x": 93,
+          "pfeil-rechts-y": 39,
+          "temperatur": true,
+          "temp-oid": "",
+          "temp-schrift": "\"Courier New\", Courier, monospace",
+          "temp-stil": "Fett",
+          "temp-groesse": 125,
+          "temperatur-x": 28,
+          "temperatur-y": 69,
+          "luftdruck": true,
+          "druck-oid": "",
+          "druck-schrift": "\"Courier New\", Courier, monospace",
+          "druck-groesse": 115,
+          "luftdruck-x": 73,
+          "luftdruck-y": 69,
+          "mond": false,
+          "mond-oid": "",
+          "wetter": false,
+          "wetter-tag-oid": "",
+          "wetter-nacht-oid": "",
+          "vorhersage": false,
+          "locked": false
+        }
+      }
+    },
+    "activeWidgets": [],
+    "filterList": [],
+    "rerender": false
+  }
+}

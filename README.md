@@ -66,9 +66,9 @@ Standard, once the package is available on npm:
 iobroker url iobroker.chronoweather
 ```
 
-Danach eine Instanz anlegen. Beim Start trägt der Adapter das Widget in VIS und VIS-2 ein.
+Danach eine Instanz anlegen. Beim Start trägt der Adapter das Widget in VIS und VIS-2 ein und legt die Ansicht ChronoWeather an, falls sie noch fehlt. Der Knopf an der Instanz öffnet diese Ansicht, die Uhr läuft sofort. Temperatur, Luftdruck, Mond, Wetterbild und Vorhersage bleiben ohne Datenquelle, bis sie in der Ansicht gewählt werden. Eine schon vorhandene Ansicht wird nicht ersetzt.
 
-Create an instance afterwards. On start, the adapter registers the widget in VIS and VIS-2.
+Create an instance afterwards. On start, the adapter registers the widget in VIS and VIS-2 and creates the ChronoWeather view if it is missing. The button on the instance opens that view, and the clock runs immediately. Temperature, air pressure, moon, weather icon and forecast stay without a data source until one is chosen in the view. An existing view is left as it is.
 
 ## Widget
 

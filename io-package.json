@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.3": {
+        "en": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "de": "Der Knopf an der Instanz öffnet die lauffähige Ansicht ChronoWeather in VIS-2. Die Ansicht wird beim Start angelegt, falls sie noch fehlt.",
+        "ru": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "pt": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "nl": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "fr": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "it": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "es": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "pl": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "uk": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
+        "zh-cn": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing."
+      },
       "0.1.2": {
         "en": "The description lists the trend display, selectable data sources and the settings the widget actually offers.",
         "de": "Die Beschreibung nennt die Tendenzanzeige, die frei wählbaren Datenquellen und die Einstellungen, die das Widget hat.",
@@ -94,8 +107,15 @@
       "vis-2"
     ],
     "widgets": true,
-    "connectionType": "local",
-    "dataSource": "push",
+    "localLinks": {
+      "_default": {
+        "link": "%web_protocol%://%ip%:%web_port%/vis-2/index.html?chronoweather&runtime=true#ChronoWeather",
+        "name": {
+          "en": "ChronoWeather",
+          "de": "ChronoWeather"
+        }
+      }
+    },
     "loglevel": "info",
     "dependencies": [
       {

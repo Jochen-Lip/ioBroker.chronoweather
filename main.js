@@ -2,6 +2,7 @@
 
 const utils = require('@iobroker/adapter-core');
 const { ensureWidgets } = require('./lib/ensureWidgets');
+const { ensureView } = require('./lib/ensureView');
 
 class ChronoWeather extends utils.Adapter {
 	constructor(options) {
@@ -24,6 +25,11 @@ class ChronoWeather extends utils.Adapter {
 			await ensureWidgets(this);
 		} catch (e) {
 			this.log.warn(`Widget-Registrierung: ${e.message || e}`);
+		}
+		try {
+			await ensureView(this);
+		} catch (e) {
+			this.log.warn(`Ansicht: ${e.message || e}`);
 		}
 		this.log.info('ChronoWeather ist bereit. Die Ansicht in VIS-2 heißt ChronoWeather.');
 	}
