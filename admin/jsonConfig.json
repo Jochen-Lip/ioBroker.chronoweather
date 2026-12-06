@@ -1,0 +1,10 @@
+{
+  "i18n": true,
+  "items": {
+    "infoText": {
+      "type": "staticText",
+      "text": "info",
+      "newLine": true
+    }
+  }
+}

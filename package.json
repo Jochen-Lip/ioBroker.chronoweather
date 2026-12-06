@@ -1,0 +1,47 @@
+{
+  "name": "iobroker.chronoweather",
+  "version": "0.1.0",
+  "description": "ChronoWeather: Uhr und Wetter als Widget für ioBroker VIS und VIS-2.",
+  "author": {
+    "name": "Jochen-Lip",
+    "email": "jochen.lip@gmail.com"
+  },
+  "contributors": [
+    {
+      "name": "Jochen-Lip"
+    }
+  ],
+  "homepage": "https://github.com/Jochen-Lip/ioBroker.chronoweather",
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "chronoweather",
+    "uhr",
+    "wetter",
+    "vis",
+    "widget"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jochen-Lip/ioBroker.chronoweather.git"
+  },
+  "engines": {
+    "node": ">= 20"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3"
+  },
+  "main": "main.js",
+  "files": [
+    "admin/",
+    "lib/",
+    "widgets/",
+    "io-package.json",
+    "LICENSE",
+    "main.js"
+  ],
+  "bugs": {
+    "url": "https://github.com/Jochen-Lip/ioBroker.chronoweather/issues"
+  },
+  "readmeFilename": "README.md"
+}

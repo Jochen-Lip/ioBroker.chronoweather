@@ -1,0 +1,82 @@
+{
+  "common": {
+    "name": "chronoweather",
+    "version": "0.1.0",
+    "titleLang": {
+      "en": "ChronoWeather",
+      "de": "ChronoWeather",
+      "ru": "ChronoWeather",
+      "pt": "ChronoWeather",
+      "nl": "ChronoWeather",
+      "fr": "ChronoWeather",
+      "it": "ChronoWeather",
+      "es": "ChronoWeather",
+      "pl": "ChronoWeather",
+      "uk": "ChronoWeather",
+      "zh-cn": "ChronoWeather"
+    },
+    "desc": {
+      "en": "Clock and weather widget for VIS and VIS-2: time, temperature and air pressure with trend arrows, moon and forecast.",
+      "de": "Uhr- und Wetter-Widget für VIS und VIS-2: Uhrzeit, Temperatur und Luftdruck mit Tendenzpfeilen, Mond und Vorhersage.",
+      "ru": "Виджет часов и погоды для VIS и VIS-2: время, температура и давление с стрелками тенденции, луна и прогноз.",
+      "pt": "Widget de relógio e tempo para VIS e VIS-2: hora, temperatura e pressão com setas de tendência, lua e previsão.",
+      "nl": "Klok- en weerwidget voor VIS en VIS-2: tijd, temperatuur en luchtdruk met trendpijlen, maan en voorspelling.",
+      "fr": "Widget horloge et météo pour VIS et VIS-2 : heure, température et pression avec flèches de tendance, lune et prévision.",
+      "it": "Widget orologio e meteo per VIS e VIS-2: ora, temperatura e pressione con frecce di tendenza, luna e previsioni.",
+      "es": "Widget de reloj y tiempo para VIS y VIS-2: hora, temperatura y presión con flechas de tendencia, luna y pronóstico.",
+      "pl": "Widżet zegara i pogody dla VIS i VIS-2: czas, temperatura i ciśnienie ze strzałkami tendencji, księżyc i prognoza.",
+      "uk": "Віджет годинника й погоди для VIS і VIS-2: час, температура й тиск зі стрілками тенденції, місяць і прогноз.",
+      "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
+    },
+    "news": {
+      "0.1.0": {
+        "en": "First release of the ChronoWeather widget for VIS and VIS-2.",
+        "de": "Erste Version des Widgets ChronoWeather für VIS und VIS-2.",
+        "ru": "Первая версия виджета ChronoWeather для VIS и VIS-2.",
+        "pt": "Primeira versão do widget ChronoWeather para VIS e VIS-2.",
+        "nl": "Eerste versie van de widget ChronoWeather voor VIS en VIS-2.",
+        "fr": "Première version du widget ChronoWeather pour VIS et VIS-2.",
+        "it": "Prima versione del widget ChronoWeather per VIS e VIS-2.",
+        "es": "Primera versión del widget ChronoWeather para VIS y VIS-2.",
+        "pl": "Pierwsza wersja widżetu ChronoWeather dla VIS i VIS-2.",
+        "uk": "Перша версія віджета ChronoWeather для VIS і VIS-2.",
+        "zh-cn": "ChronoWeather 小组件的首个版本，适用于 VIS 和 VIS-2。"
+      }
+    },
+    "authors": [
+      "Jochen Lip <jochen.lip@gmail.com>"
+    ],
+    "keywords": [
+      "clock",
+      "weather",
+      "vis",
+      "widget"
+    ],
+    "license": "MIT",
+    "platform": "Javascript/Node.js",
+    "icon": "chronoweather.png",
+    "extIcon": "https://raw.githubusercontent.com/Jochen-Lip/ioBroker.chronoweather/main/admin/chronoweather.png",
+    "enabled": true,
+    "mode": "daemon",
+    "compact": true,
+    "type": "visualization",
+    "adminUI": {
+      "config": "json"
+    },
+    "restartAdapters": [
+      "vis",
+      "vis-2"
+    ],
+    "widgets": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "loglevel": "info",
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ]
+  },
+  "native": {},
+  "instanceObjects": []
+}
