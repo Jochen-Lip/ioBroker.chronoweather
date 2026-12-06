@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.8",
+    "version": "0.1.9",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.9": {
+        "en": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "de": "Das Instanzmenü hat keinen eigenen Info-Reiter und keine Reiter-Icons. Wetter, Mond und die Vorhersage lassen sich abschalten. Tag und Nacht zeigen nur ein Wetterbild.",
+        "ru": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "pt": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "nl": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "fr": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "it": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "es": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "pl": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "uk": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
+        "zh-cn": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon."
+      },
       "0.1.8": {
         "en": "A new widget starts at 880 by 620 pixels so the clock, date and values are visible. The size stays editable.",
         "de": "Ein neues Widget startet mit 880 mal 620 Pixeln, damit Uhr, Datum und Werte sichtbar sind. Die Größe bleibt änderbar.",
@@ -198,7 +211,9 @@
     "wetterAktiv": true,
     "wetterTagOid": "",
     "wetterNachtOid": "",
-    "tagNacht": false,
+    "tagNacht": true,
+    "aufgangOid": "",
+    "untergangOid": "",
     "vorhersageAktiv": true,
     "tag1IconOid": "",
     "tag1TempOid": "",

@@ -1,35 +1,23 @@
 {
   "type": "tabs",
   "i18n": true,
-  "iconPosition": "top",
   "items": {
-    "tabInfo": {
-      "type": "panel",
-      "icon": "info",
-      "label": {
-        "de": "Info",
-        "en": "Info"
-      },
-      "items": {
-        "infoText": {
-          "type": "staticText",
-          "newLine": true,
-          "sm": 12,
-          "text": {
-            "de": "Hier wählst du, welche Teile ChronoWeather zeigt und aus welchem Datenpunkt sie kommen. Eine Quelle, die im Widget selbst eingetragen ist, hat Vorrang. Ist ein Schalter hier aus, bleibt der Teil aus. Nach dem Speichern die VIS-Ansicht neu laden.",
-            "en": "Choose which parts ChronoWeather shows and which state they use. A source entered on the widget itself wins. If a switch here is off, that part stays off. Reload the VIS view after saving."
-          }
-        }
-      }
-    },
     "tabTemp": {
       "type": "panel",
-      "icon": "thermostat",
       "label": {
         "de": "Temperatur",
         "en": "Temperature"
       },
       "items": {
+        "_hinweisTemp": {
+          "type": "staticText",
+          "newLine": true,
+          "sm": 12,
+          "text": {
+            "de": "Schalter aus blendet die Temperatur aus. Ein Datenpunkt, der im Widget selbst steht, hat Vorrang.",
+            "en": "Switch off hides the temperature. A state entered on the widget itself wins."
+          }
+        },
         "tempAktiv": {
           "type": "checkbox",
           "label": {
@@ -53,12 +41,20 @@
     },
     "tabDruck": {
       "type": "panel",
-      "icon": "speed",
       "label": {
         "de": "Luftdruck",
         "en": "Air pressure"
       },
       "items": {
+        "_hinweisDruck": {
+          "type": "staticText",
+          "newLine": true,
+          "sm": 12,
+          "text": {
+            "de": "Schalter aus blendet den Luftdruck aus. Ein Datenpunkt, der im Widget selbst steht, hat Vorrang.",
+            "en": "Switch off hides the air pressure. A state entered on the widget itself wins."
+          }
+        },
         "druckAktiv": {
           "type": "checkbox",
           "label": {
@@ -82,12 +78,20 @@
     },
     "tabMond": {
       "type": "panel",
-      "icon": "dark_mode",
       "label": {
         "de": "Mond",
         "en": "Moon"
       },
       "items": {
+        "_hinweisMond": {
+          "type": "staticText",
+          "newLine": true,
+          "sm": 12,
+          "text": {
+            "de": "Schalter aus blendet den Mond aus. Ein Datenpunkt, der im Widget selbst steht, hat Vorrang.",
+            "en": "Switch off hides the moon. A state entered on the widget itself wins."
+          }
+        },
         "mondAktiv": {
           "type": "checkbox",
           "label": {
@@ -111,12 +115,20 @@
     },
     "tabWetter": {
       "type": "panel",
-      "icon": "cloud",
       "label": {
         "de": "Wetter",
         "en": "Weather"
       },
       "items": {
+        "_hinweisWetter": {
+          "type": "staticText",
+          "newLine": true,
+          "sm": 12,
+          "text": {
+            "de": "Schalter aus blendet das Wetterbild aus. Sind Tag- und Nachtbild gesetzt und die Umschaltung an, gilt nach Sonnenuntergang nur das Nachtbild. Es wird immer nur ein Bild gezeigt.",
+            "en": "Switch off hides the weather icon. If day and night icons are set and the switch is on, only the night icon is used after sunset. Only one icon is shown."
+          }
+        },
         "wetterAktiv": {
           "type": "checkbox",
           "label": {
@@ -152,20 +164,48 @@
             "de": "Zwischen Tag und Nacht umschalten",
             "en": "Switch between day and night"
           },
-          "default": false,
+          "default": true,
           "sm": 12,
           "hidden": "!data.wetterAktiv"
+        },
+        "aufgangOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Sonnenaufgang (optional)",
+            "en": "Sunrise state (optional)"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.wetterAktiv || !data.tagNacht"
+        },
+        "untergangOid": {
+          "type": "objectId",
+          "label": {
+            "de": "Datenpunkt Sonnenuntergang (optional)",
+            "en": "Sunset state (optional)"
+          },
+          "default": "",
+          "sm": 12,
+          "hidden": "!data.wetterAktiv || !data.tagNacht"
         }
       }
     },
     "tabVorhersage": {
       "type": "panel",
-      "icon": "date_range",
       "label": {
         "de": "Vorhersage",
         "en": "Forecast"
       },
       "items": {
+        "_hinweisVorhersage": {
+          "type": "staticText",
+          "newLine": true,
+          "sm": 12,
+          "text": {
+            "de": "Schalter aus blendet die Vorhersage für 5 Tage aus. Ein Datenpunkt, der im Widget selbst steht, hat Vorrang.",
+            "en": "Switch off hides the 5-day forecast. A state entered on the widget itself wins."
+          }
+        },
         "vorhersageAktiv": {
           "type": "checkbox",
           "label": {
