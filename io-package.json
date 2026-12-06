@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.1": {
+        "en": "The description uses the npm install command as the standard.",
+        "de": "Die Beschreibung nennt die npm-Installation als Standard.",
+        "ru": "The description uses the npm install command as the standard.",
+        "pt": "The description uses the npm install command as the standard.",
+        "nl": "The description uses the npm install command as the standard.",
+        "fr": "The description uses the npm install command as the standard.",
+        "it": "The description uses the npm install command as the standard.",
+        "es": "The description uses the npm install command as the standard.",
+        "pl": "The description uses the npm install command as the standard.",
+        "uk": "The description uses the npm install command as the standard.",
+        "zh-cn": "The description uses the npm install command as the standard."
+      },
       "0.1.0": {
         "en": "First release of the ChronoWeather widget for VIS and VIS-2.",
         "de": "Erste Version des Widgets ChronoWeather für VIS und VIS-2.",

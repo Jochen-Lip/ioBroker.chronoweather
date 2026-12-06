@@ -30,23 +30,23 @@ The view shows:
 
 The comparison value behind the arrows is replaced only after the chosen query interval plus 50 %. A 10-minute setting updates that value every 15 minutes.
 
-## Installation von GitHub / Install from GitHub
+## Installation / Install
 
-Im ioBroker-Verzeichnis auf dem Rechner, auf dem ioBroker läuft:
+Standard, sobald das Paket auf npm verfügbar ist:
 
 ```bash
-iobroker url https://github.com/Jochen-Lip/ioBroker.chronoweather/tarball/main --name chronoweather
+iobroker url iobroker.chronoweather
+```
+
+Standard, once the package is available on npm:
+
+```bash
+iobroker url iobroker.chronoweather
 ```
 
 Danach eine Instanz anlegen. Beim Start trägt der Adapter das Widget in VIS und VIS-2 ein.
 
 Create an instance afterwards. On start, the adapter registers the widget in VIS and VIS-2.
-
-## Installation von npm / Install from npm
-
-```bash
-iobroker url https://registry.npmjs.org/iobroker.chronoweather/-/iobroker.chronoweather-0.1.0.tgz --name chronoweather
-```
 
 ## Widget
 
