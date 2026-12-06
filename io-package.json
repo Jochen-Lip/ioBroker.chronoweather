@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.9",
+    "version": "0.1.10",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.10": {
+        "en": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "de": "Tag und Nacht folgen dem gesetzten Schalter und der Sonnenuntergangszeit. Die Werte von chronoweather.0 erscheinen im VIS-Editor.",
+        "ru": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "pt": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "nl": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "fr": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "it": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "es": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "pl": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "uk": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor.",
+        "zh-cn": "Day and night use the checked switch and the sunset time. Instance settings of chronoweather.0 are applied in the VIS editor."
+      },
       "0.1.9": {
         "en": "The instance menu has no separate info tab and no tab icons. Weather, moon and the forecast can be switched off. Day and night show only one weather icon.",
         "de": "Das Instanzmenü hat keinen eigenen Info-Reiter und keine Reiter-Icons. Wetter, Mond und die Vorhersage lassen sich abschalten. Tag und Nacht zeigen nur ein Wetterbild.",

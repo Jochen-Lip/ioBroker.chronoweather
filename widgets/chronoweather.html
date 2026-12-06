@@ -209,7 +209,7 @@
         align-items: center;
         justify-content: center;
         overflow: visible;
-        z-index: 2;
+        z-index: 5;
     }
     .uw-gruen { border-radius: 999px 0 0 999px; }
     .uw-rot { border-radius: 0 999px 999px 0; }
@@ -254,7 +254,7 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        z-index: 6;
+        z-index: 3;
     }
     .uw-vtag {
         width: 18%;
@@ -579,18 +579,41 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
     function an(name, standard) {
         var wert = data[name];
         if (wert === undefined || wert === null || wert === '') return standard;
-        return !(wert === false || wert === 0 || wert === '0' || wert === 'false');
+        // Der VIS-Editor zeigt jeden gesetzten Wert als angehakt, auch den Text "false".
+        return !!wert;
+    }
+
+    function zustandLesbar(wert) {
+        if (wert === undefined || wert === null || wert === 'null') return undefined;
+        return wert;
     }
 
     function zustand(oid) {
         if (!oid || !vis.states) return undefined;
-        return vis.states[oid + '.val'];
+        var key = oid + '.val';
+        var ausAttr;
+        if (typeof vis.states.attr === 'function') {
+            try { ausAttr = vis.states.attr(key); } catch (eAttr) {}
+        }
+        var wert = zustandLesbar(ausAttr);
+        if (wert === undefined) wert = zustandLesbar(vis.states[key]);
+        return wert;
     }
 
     function zustandTs(oid) {
         if (!oid || !vis.states) return 0;
-        var lc = vis.states[oid + '.lc'];
-        var ts = vis.states[oid + '.ts'];
+        function lese(ende) {
+            var key = oid + ende;
+            var ausAttr;
+            if (typeof vis.states.attr === 'function') {
+                try { ausAttr = vis.states.attr(key); } catch (eAttr) {}
+            }
+            var wert = zustandLesbar(ausAttr);
+            if (wert === undefined) wert = zustandLesbar(vis.states[key]);
+            return wert;
+        }
+        var lc = lese('.lc');
+        var ts = lese('.ts');
         var n = parseInt(lc != null ? lc : ts, 10);
         return isFinite(n) ? n : 0;
     }
@@ -598,8 +621,11 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
     function zustandText(oid) {
         var ausOid = zustand(oid);
         if (ausOid == null || ausOid === '') return '';
+        if (typeof ausOid === 'object') {
+            ausOid = ausOid.url || ausOid.src || ausOid.icon || ausOid.path || ausOid.val || '';
+        }
         var text = String(ausOid).trim();
-        if (!text || text === 'Keine Daten' || text === 'null' || text === 'undefined') return '';
+        if (!text || text === 'Keine Daten' || text === 'null' || text === 'undefined' || text === '[object Object]') return '';
         return text;
     }
 
@@ -801,15 +827,16 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
         return null;
     }
 
-    // Exklusiv: Datenpunkt ODER feste Uhrzeit — nie beides gleichzeitig.
+    // Datenpunkt, wenn er eine Uhrzeit liefert. Sonst die feste Uhrzeit aus dem Editor.
     function sonnenZeit(oidName, festName, standard) {
-        var oid = data[oidName];
-        if (oid) {
-            var ausOid = minuten(zustand(oid));
-            return ausOid != null ? ausOid : standard;
-        }
         var fest = minuten(data[festName]);
-        return fest != null ? fest : standard;
+        var fallback = fest != null ? fest : standard;
+        var oid = data[oidName] == null ? '' : String(data[oidName]).trim();
+        if (oid && istObjektId(oid)) {
+            var ausOid = minuten(zustand(oid));
+            if (ausOid != null) return ausOid;
+        }
+        return fallback;
     }
 
     function istNacht() {
@@ -1713,6 +1740,7 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
             var wetterTs = 0;
             var beideIcons = !!(tagWert && nachtWert);
             var umschalten = beideIcons && an('tag-nacht', true);
+            var phase = umschalten && nacht ? 'nacht' : 'tag';
             if (umschalten) {
                 wetterWert = einzelBild(nacht ? nachtWert : tagWert, nacht);
                 wetterTs = nacht ? nachtStand.ts : tagStand.ts;
@@ -1732,9 +1760,10 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
                     wetterHtml = wetterAlsBild(wetterWert);
                 }
             }
-            var standKey = (umschalten && nacht ? 'n:' : 't:') + wetterWert + '|' + wetterTs;
+            var standKey = phase + ':' + wetterWert + '|' + wetterTs;
             if (iconSlot.getAttribute('data-stand') !== standKey) {
                 iconSlot.setAttribute('data-stand', standKey);
+                iconSlot.setAttribute('data-uw-phase', phase);
                 iconSlot.innerHTML = wetterHtml;
             }
         }
@@ -1766,9 +1795,58 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
         }
     }
 
-    function feldLeer(name) {
-        var wert = data[name];
-        return wert == null || String(wert).trim() === '' || String(wert) === 'null';
+    var projektGeaendert = false;
+    function insFeld(feld, wert) {
+        var bisher = data[feld];
+        var gleich = bisher === wert || String(bisher) === String(wert);
+        data[feld] = wert;
+        if (gleich) return;
+        if (!edit || typeof view !== 'string' || !wid || !vis.views) return;
+        try {
+            var widget = vis.views[view] && vis.views[view].widgets && vis.views[view].widgets[wid];
+            if (!widget) return;
+            if (!widget.data) widget.data = {};
+            if (widget.data[feld] === wert) return;
+            widget.data[feld] = wert;
+            projektGeaendert = true;
+        } catch (eFeld) {}
+    }
+
+    function changeProjectFinden() {
+        if (vis && typeof vis.changeProject === 'function') return vis.changeProject;
+        var knoten = el;
+        var schutz = 0;
+        while (knoten && schutz < 15) {
+            var schluessel = Object.keys(knoten);
+            for (var i = 0; i < schluessel.length; i++) {
+                var name = schluessel[i];
+                if (name.indexOf('__reactFiber') !== 0 && name.indexOf('__reactInternalInstance') !== 0) continue;
+                var fiber = knoten[name];
+                var tiefe = 0;
+                while (fiber && tiefe < 40) {
+                    var props = fiber.memoizedProps || fiber.pendingProps;
+                    if (props && props.context && typeof props.context.changeProject === 'function') return props.context.changeProject;
+                    if (props && typeof props.changeProject === 'function') return props.changeProject;
+                    fiber = fiber.return;
+                    tiefe++;
+                }
+            }
+            knoten = knoten.parentElement;
+            schutz++;
+        }
+        return null;
+    }
+
+    function editorUebernehmen() {
+        if (!edit || !projektGeaendert || !vis.views) return;
+        clearTimeout(window._cwMenuTimer);
+        window._cwMenuTimer = setTimeout(function () {
+            var schreiben = changeProjectFinden();
+            if (typeof schreiben !== 'function') return;
+            try {
+                schreiben(JSON.parse(JSON.stringify(vis.views)));
+            } catch (eSchreiben) {}
+        }, 60);
     }
 
     function menuUebernehmen(native) {
@@ -1783,16 +1861,18 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
         function schalter(feld, key) {
             var wert = alsSchalter(native[key]);
             if (wert === null) return;
-            var roh = data[feld];
-            var jetzt = roh === undefined || roh === null || roh === '' ? null : an(feld, !wert);
+            var rohWert = data[feld];
+            var jetzt = rohWert === undefined || rohWert === null || rohWert === '' ? null : !!rohWert;
             if (jetzt === wert) return;
-            data[feld] = wert;
+            insFeld(feld, wert);
             geaendert = true;
         }
         function quelle(feld, key) {
             var gewaehlt = native[key] == null ? '' : String(native[key]).trim();
-            if (!gewaehlt || !feldLeer(feld)) return;
-            data[feld] = gewaehlt;
+            if (!gewaehlt) return;
+            var bisher = data[feld] == null ? '' : String(data[feld]).trim();
+            if (bisher === gewaehlt) return;
+            insFeld(feld, gewaehlt);
             geaendert = true;
         }
         schalter('temperatur', 'tempAktiv');
@@ -1867,18 +1947,33 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
         if (menuSchon || !native || typeof native !== 'object') return;
         menuSchon = true;
         if (!menuUebernehmen(native)) return;
+        editorUebernehmen();
         neuZeichnen();
     }
-    try {
-        if (vis.conn && typeof vis.conn.getObject === 'function') {
-            var antwort = vis.conn.getObject('system.adapter.chronoweather.0', function (err, obj) {
-                menuAnwenden(obj && obj.native);
-            });
-            if (antwort && typeof antwort.then === 'function') {
-                antwort.then(function (obj) { menuAnwenden(obj && obj.native); }).catch(function () { menuAnwenden(null); });
+    function instanzNative(err, obj) {
+        var kandidat = obj && obj.native ? obj : (err && err.native ? err : null);
+        menuAnwenden(kandidat && kandidat.native);
+    }
+    function instanzLaden() {
+        var id = 'system.adapter.chronoweather.0';
+        var conn = (vis && vis.conn) || window.servConn;
+        if (!conn) return;
+        try {
+            if (conn._socket && typeof conn._socket.emit === 'function') {
+                conn._socket.emit('getObject', id, instanzNative);
+                return;
             }
-        }
-    } catch (eMenu) {}
+        } catch (eSocket) {}
+        try {
+            if (typeof conn.getObject === 'function') {
+                var antwort = conn.getObject(id, instanzNative);
+                if (antwort && typeof antwort.then === 'function') {
+                    antwort.then(function (obj) { instanzNative(null, obj); }).catch(function () {});
+                }
+            }
+        } catch (eObjekt) {}
+    }
+    instanzLaden();
     root._uwStop = function () {
         clearInterval(timer);
         if (vis.states && vis.states.unbind) {
