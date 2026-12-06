@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.5": {
+        "en": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "de": "Die Ansicht zeigt Uhr, Datum, Tendenzpfeile, Temperatur, Luftdruck und die Vorhersage.",
+        "ru": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "pt": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "nl": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "fr": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "it": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "es": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "pl": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "uk": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
+        "zh-cn": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast."
+      },
       "0.1.4": {
         "en": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
         "de": "Der Knopf an der Instanz öffnet den VIS-2-Editor. Die Ansicht hat einen schwarzen Hintergrund, damit die hellen Ziffern sichtbar bleiben.",

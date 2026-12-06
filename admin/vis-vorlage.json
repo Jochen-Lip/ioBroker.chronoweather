@@ -5,7 +5,7 @@
     "openedViews": [
       "ChronoWeather"
     ],
-    "chronoweatherVis": "2",
+    "chronoweatherVis": "3",
     "reloadOnEdit": true
   },
   "ChronoWeather": {
@@ -42,7 +42,7 @@
         "data": {
           "name": "ChronoWeather",
           "hintergrund": "transparent",
-          "farbiger-hintergrund": false,
+          "farbiger-hintergrund": true,
           "zahlen-farbe": "Hell",
           "uhr-hintergrund": false,
           "uhr-schrift": "\"Courier New\", Courier, monospace",
@@ -98,10 +98,20 @@
           "luftdruck-y": 69,
           "mond": false,
           "mond-oid": "",
-          "wetter": false,
+          "wetter": true,
+          "wetter-groesse": 75,
+          "wetter-x": 50,
+          "wetter-y": 13,
           "wetter-tag-oid": "",
           "wetter-nacht-oid": "",
-          "vorhersage": false,
+          "tag-nacht": false,
+          "vorhersage": true,
+          "vorhersage-schrift": "Arial",
+          "vorhersage-stil": "Fett",
+          "vorhersage-groesse": 90,
+          "vorhersage-richtung": "Horizontal",
+          "vorhersage-x": 50,
+          "vorhersage-y": 90,
           "locked": false
         }
       }

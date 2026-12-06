@@ -37,6 +37,9 @@
         transform: translate(-50%, -50%);
         z-index: 3;
     }
+    .uw-uhr.uw-3d {
+        overflow: visible;
+    }
     .uw-3d {
         display: flex;
         align-items: center;
@@ -1066,8 +1069,10 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
     }
 
     function masse() {
-        var basis = root.clientHeight || 0;
-        var breite = root.clientWidth || 0;
+        root.style.width = '100%';
+        root.style.height = '100%';
+        var basis = root.clientHeight || el.clientHeight || 0;
+        var breite = root.clientWidth || el.clientWidth || 0;
         if (basis) root.style.fontSize = Math.max(12, Math.round(basis / 22)) + 'px';
         var tag = root.querySelector('[data-uw="pos-tag"]');
         var datum = root.querySelector('[data-uw="pos-datum"]');
@@ -1636,6 +1641,12 @@ vis.binds['chronoweather'].start = function (view, wid, data) {
 
     geruest();
     tick();
+    if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () {
+            masse();
+            tick();
+        });
+    }
     var timer = setInterval(tick, 200);
     var idNamen = ['temp-oid', 'druck-oid', 'wetter-tag-oid', 'wetter-nacht-oid', 'nacht-oid', 'aufgang-oid', 'untergang-oid', 'mond-oid', 'vorhersage-oid', 'pfeil-temp-gleich-bild', 'pfeil-temp-hoch-bild', 'pfeil-temp-runter-bild', 'pfeil-links-bild', 'pfeil-druck-gleich-bild', 'pfeil-druck-hoch-bild', 'pfeil-druck-runter-bild', 'pfeil-rechts-bild'];
     for (var tagAbo = 1; tagAbo <= 5; tagAbo++) {
