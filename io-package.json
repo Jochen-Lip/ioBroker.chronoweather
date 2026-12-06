@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.4": {
+        "en": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "de": "Der Knopf an der Instanz öffnet den VIS-2-Editor. Die Ansicht hat einen schwarzen Hintergrund, damit die hellen Ziffern sichtbar bleiben.",
+        "ru": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "pt": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "nl": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "fr": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "it": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "es": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "pl": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "uk": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible.",
+        "zh-cn": "The instance button opens the VIS-2 editor. The view uses a black background so the light digits stay visible."
+      },
       "0.1.3": {
         "en": "The instance button opens the runnable ChronoWeather view in VIS-2. The view is created on start if it is missing.",
         "de": "Der Knopf an der Instanz öffnet die lauffähige Ansicht ChronoWeather in VIS-2. Die Ansicht wird beim Start angelegt, falls sie noch fehlt.",
@@ -109,10 +122,10 @@
     "widgets": true,
     "localLinks": {
       "_default": {
-        "link": "%web_protocol%://%ip%:%web_port%/vis-2/index.html?chronoweather&runtime=true#ChronoWeather",
+        "link": "%web_protocol%://%ip%:%web_port%/vis-2/edit.html?chronoweather#ChronoWeather",
         "name": {
-          "en": "ChronoWeather",
-          "de": "ChronoWeather"
+          "en": "VIS-2 editor",
+          "de": "VIS-2-Editor"
         }
       }
     },

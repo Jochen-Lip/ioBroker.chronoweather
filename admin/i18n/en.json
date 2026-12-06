@@ -1,3 +1,3 @@
 {
-  "info": "ChronoWeather registers the widget in VIS and VIS-2 on start and creates the ChronoWeather view. The button on the instance opens this running view. Data sources stay empty and can be chosen freely."
+  "info": "ChronoWeather registers the widget in VIS and VIS-2 on start and creates the ChronoWeather view. The button on the instance opens the VIS-2 editor. The page is black, and the data sources stay free to choose."
 }

@@ -5,13 +5,14 @@
     "openedViews": [
       "ChronoWeather"
     ],
+    "chronoweatherVis": "2",
     "reloadOnEdit": true
   },
   "ChronoWeather": {
     "name": "ChronoWeather",
     "settings": {
       "style": {
-        "background": "transparent",
+        "background": "black",
         "background_class": ""
       },
       "theme": "dark-hive",
@@ -19,7 +20,7 @@
       "sizey": "800",
       "gridSize": "",
       "snapType": null,
-      "useBackground": false,
+      "useBackground": true,
       "alwaysRender": false,
       "useAsDefault": true
     },
