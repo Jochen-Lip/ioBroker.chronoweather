@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "chronoweather",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "titleLang": {
       "en": "ChronoWeather",
       "de": "ChronoWeather",
@@ -29,6 +29,19 @@
       "zh-cn": "用于 VIS 和 VIS-2 的时钟与天气小组件：时间、温度和气压（含趋势箭头）、月相和预报。"
     },
     "news": {
+      "0.1.6": {
+        "en": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "de": "Der Mond verdeckt nicht mehr Uhr, Datum, Werte und Vorhersage. Er bleibt aus, bis er eingeschaltet wird.",
+        "ru": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "pt": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "nl": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "fr": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "it": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "es": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "pl": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "uk": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on.",
+        "zh-cn": "The moon no longer covers the clock, date, values and forecast. It stays off until it is switched on."
+      },
       "0.1.5": {
         "en": "The view shows the clock, date, trend arrows, temperature, air pressure and the forecast.",
         "de": "Die Ansicht zeigt Uhr, Datum, Tendenzpfeile, Temperatur, Luftdruck und die Vorhersage.",
