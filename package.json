@@ -1,7 +1,7 @@
 {
   "name": "iobroker.chronoweather",
   "version": "0.1.0",
-  "description": "ChronoWeather: Uhr und Wetter als Widget für ioBroker VIS und VIS-2.",
+  "description": "ChronoWeather: Uhr- und Wetter-Widget für ioBroker VIS und VIS-2. Clock and weather widget for ioBroker VIS and VIS-2.",
   "author": {
     "name": "Jochen-Lip",
     "email": "jochen.lip@gmail.com"
